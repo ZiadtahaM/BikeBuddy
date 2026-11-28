@@ -1,4 +1,19 @@
 @media (max-width: 768px) {
+  /* iOS Safari zooms the page when a focused field's text is under 16px and
+     never zooms back out, so on the phone every form control stays at 16px
+     (#780). Desktop sizes are unchanged. The class-qualified selectors keep
+     this above the desktop field rules (.tour-search, .lang-search and
+     .field input's "font: inherit", which would win over a bare element
+     selector). */
+  .app-layout input,
+  .app-layout textarea,
+  .app-layout select,
+  .modal-overlay input,
+  .modal-overlay textarea,
+  .modal-overlay select {
+    font-size: 16px;
+  }
+
   /* On mobile the page scrolls, not the panes: the list is the home screen. */
   body {
     overflow-y: auto;
